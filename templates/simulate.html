@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center mb-4">📊 Dynamic Pricing Decision System</h2>
+        <p class="text-center text-muted">
+            Analyze optimal pricing strategies using Game Theory and Data Analytics
+        </p>
+
+        <!-- 🔴 Error Message -->
+        {% if error %}
+        <div class="alert alert-danger text-center">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <!-- 🔍 Product Search -->
+            <div class="mb-3">
+                <label class="form-label">🔍 Search Product</label>
+                <input type="text" id="searchBox" class="form-control" placeholder="Type to search product...">
+            </div>
+
+            <!-- 📦 Product Dropdown -->
+            <div class="mb-3">
+                <label class="form-label">📦 Select Product</label>
+
+                {% if products and products|length > 0 %}
+
+                <select name="product" id="productDropdown" class="form-select" required>
+                    <option value="">-- Choose Product --</option>
+
+                    {% for p in products %}
+                    <option value="{{ p }}">{{ p }}</option>
+                    {% endfor %}
+
+                </select>
+
+                {% else %}
+
+                <!-- 🔥 FALLBACK MESSAGE -->
+                <div class="alert alert-warning">
+                    ⚠ No products available. Please check dataset loading.
+                </div>
+
+                {% endif %}
+
+                <small class="text-muted">
+                    Select a product to analyze pricing strategies
+                </small>
+            </div>
+
+            <!-- 💰 Cost Input -->
+            <div class="mb-3">
+                <label class="form-label">💰 Cost Price</label>
+                <input type="number"
+                       name="cost"
+                       id="costInput"
+                       class="form-control"
+                       placeholder="Enter cost price"
+                       required
+                       step="0.01"
+                       min="0"
+                       value="10">
+
+                <small class="text-danger">
+                    ⚠ Cost should be lower than expected selling price to ensure profit
+                </small>
+            </div>
+
+            <!-- 🎮 Mode Selection -->
+            <div class="mb-3">
+                <label class="form-label">🎮 Competitor Mode</label>
+                <select name="mode" class="form-select">
+                    <option value="manual">Standard Market Competition</option>
+                    <option value="ai">AI Competitor (Adaptive Pricing)</option>
+                </select>
+
+                <small class="text-muted">
+                    Choose how competitor pricing is modeled
+                </small>
+            </div>
+
+            <!-- 🧠 Info Box -->
+            <div class="alert alert-info mt-3">
+                💡 The system will automatically compute:
+                <ul class="mb-0">
+                    <li>Optimal Price (Profit Maximization)</li>
+                    <li>Nash Equilibrium</li>
+                    <li>Game Theory Strategies</li>
+                    <li>Risk & Competitive Advantage</li>
+                </ul>
+            </div>
+
+            <!-- 🎯 Submit Button -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-5 py-2">
+                    🚀 Analyze Pricing Strategy
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+<!-- 🔍 SEARCH SCRIPT -->
+<script>
+document.getElementById("searchBox").addEventListener("keyup", function() {
+    let filter = this.value.toLowerCase();
+    let options = document.getElementById("productDropdown");
+
+    if (!options) return;
+
+    let items = options.options;
+
+    for (let i = 0; i < items.length; i++) {
+        let text = items[i].text.toLowerCase();
+        items[i].style.display = text.includes(filter) ? "" : "none";
+    }
+});
+</script>
+
+{% endblock %}

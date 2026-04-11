@@ -1,0 +1,109 @@
+/* 🔥 GLOBAL */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    margin: 0;
+    padding: 0;
+}
+
+/* 🔥 NAVBAR */
+.navbar {
+    background: linear-gradient(90deg, #1f4037, #99f2c8) !important;
+}
+
+.navbar-brand {
+    font-size: 20px;
+    color: white !important;
+}
+
+/* 🔥 CARDS */
+.card {
+    border-radius: 15px;
+    border: none;
+    background: white;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* 🔥 HEADINGS */
+h2, h4 {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* 🔥 BUTTONS */
+.btn-primary {
+    background: linear-gradient(45deg, #007bff, #00c6ff);
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #28a745, #5aff15);
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #6c757d, #adb5bd);
+    border: none;
+    border-radius: 10px;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* 🔥 TABLE */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    background: #343a40;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* 🔥 BADGES */
+.badge {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* 🔥 KPI CARDS */
+.card h3 {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* 🔥 FOOTER */
+footer {
+    font-size: 14px;
+    color: #777;
+}
+
+/* 🔥 INPUTS */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* 🔥 SHADOW EFFECT */
+.shadow {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1) !important;
+}
+
+/* 🔥 SMOOTH TRANSITIONS */
+* {
+    transition: all 0.2s ease-in-out;
+}

@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="mb-3 text-center">📊 Pricing Decision Dashboard</h2>
+<p class="text-center text-muted">
+    Advanced Game Theory + AI Decision Analysis
+</p>
+
+<!-- 🔥 KPI CARDS -->
+<div class="row text-center mb-4">
+
+<div class="col-md-3">
+<div class="card shadow p-3">
+<h6>💰 Price A</h6>
+<h3>{{price_a}}</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow p-3">
+<h6>💰 Price B</h6>
+<h3>{{price_b}}</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow p-3">
+<h6>📈 Profit A</h6>
+<h3>{{profit_a}}</h3>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow p-3">
+<h6>📈 Profit B</h6>
+<h3>{{profit_b}}</h3>
+</div>
+</div>
+
+</div>
+
+<div class="row">
+
+<!-- 💰 Outcome -->
+<div class="col-md-6">
+<div class="card p-3 shadow mb-3">
+<h4>💰 Pricing Outcome</h4>
+
+{% if profit_a > profit_b %}
+<p class="text-success fw-bold">🏆 Seller A Wins</p>
+{% elif profit_b > profit_a %}
+<p class="text-success fw-bold">🏆 Seller B Wins</p>
+{% else %}
+<p class="text-warning fw-bold">🤝 Tie</p>
+{% endif %}
+
+{% if profit_a < 0 or profit_b < 0 %}
+<p class="text-danger">⚠ Loss detected</p>
+{% endif %}
+
+</div>
+</div>
+
+<!-- ⚠ Risk -->
+<div class="col-md-6">
+<div class="card p-3 shadow mb-3">
+<h4>⚠️ Risk & Strategy</h4>
+
+<p><b>Risk:</b>
+{% if risk == "High Risk" %}
+<span class="badge bg-danger">🔴 {{risk}}</span>
+{% elif risk == "Medium Risk" %}
+<span class="badge bg-warning text-dark">🟡 {{risk}}</span>
+{% else %}
+<span class="badge bg-success">🟢 {{risk}}</span>
+{% endif %}
+</p>
+
+<p><b>💡 Strategy:</b> {{strategy}}</p>
+<p><b>⚔ Advantage:</b> {{advantage}}</p>
+
+</div>
+</div>
+
+</div>
+
+<!-- 🎯 SCORE -->
+<div class="card text-center shadow mb-4 p-4">
+<h4>🎯 Recommendation Score</h4>
+
+{% if score >= 80 %}
+<h2 class="text-success">🔥 {{score}} / 100</h2>
+{% elif score >= 50 %}
+<h2 class="text-warning">⚡ {{score}} / 100</h2>
+{% else %}
+<h2 class="text-danger">⚠ {{score}} / 100</h2>
+{% endif %}
+
+</div>
+
+<!-- 📊 ANALYTICS -->
+<div class="card p-3 shadow mb-4">
+<h4>📊 Analytical Insights</h4>
+<p><b>Optimal Price:</b> {{optimal}}</p>
+<p><b>Max Profit:</b> {{max_profit_data.profit}}</p>
+</div>
+
+<!-- ⚔️ COMPETITORS -->
+<div class="card p-3 shadow mb-4">
+<h4>⚔️ Multi Competitor Prices</h4>
+<p>{{competitors}}</p>
+</div>
+
+<!-- 📊 STRATEGY TABLE -->
+<div class="card p-3 shadow mb-4">
+<h4>📊 Strategy Comparison</h4>
+
+<table class="table table-striped table-hover text-center">
+<thead class="table-dark">
+<tr>
+<th>Strategy</th>
+<th>Profit</th>
+</tr>
+</thead>
+<tbody>
+{% for k,v in strategy_table.items() %}
+<tr>
+<td>{{k}}</td>
+<td>{{v}}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</div>
+
+<!-- 🔥 HEATMAP -->
+<div class="card p-3 shadow mb-4">
+<h4>🔥 Profit Heatmap</h4>
+{{heatmap | safe}}
+</div>
+
+<!-- ⏱️ TIME -->
+<div class="card p-3 shadow mb-4">
+<h4>⏱️ Time-Based Pricing</h4>
+<p>{{time_prices}}</p>
+</div>
+
+<!-- 🔄 WHAT IF -->
+<div class="card p-3 shadow mb-4">
+<h4>🔄 What-if Analysis</h4>
+<p><b>New Price:</b> {{what_if.new_price}}</p>
+<p><b>New Profit:</b> {{what_if.new_profit}}</p>
+</div>
+
+<!-- 📈 GRAPH -->
+<div class="card p-3 shadow mb-4">
+<h4>📈 Profit vs Price</h4>
+{{graph | safe}}
+</div>
+
+<!-- ⚖️ NASH -->
+<div class="card p-3 shadow mb-4">
+<h4>⚖️ Nash Equilibrium</h4>
+<p><b>Seller A:</b> {{eq[2]}}</p>
+<p><b>Seller B:</b> {{eq[3]}}</p>
+</div>
+
+<!-- 🧠 GAME THEORY -->
+<div class="card p-3 shadow mb-4">
+<h4>🧠 Game Theory Strategies</h4>
+
+<div class="row">
+<div class="col-md-6">
+<p><b>Best Response:</b> {{best_resp}}</p>
+<p><b>Dominant Strategy:</b> {{dom}}</p>
+<p><b>Dominated Strategy:</b> {{dominated}}</p>
+<p><b>Rational Strategy:</b> {{rational}}</p>
+</div>
+
+<div class="col-md-6">
+<p><b>Minimax:</b> {{mini}}</p>
+<p><b>Sequential:</b> {{seq}}</p>
+<p><b>Backward Induction:</b> {{bi}}</p>
+<p><b>SPNE:</b> {{spne}}</p>
+</div>
+</div>
+
+<hr>
+
+<p><b>Non-Cooperative:</b> {{noncoop}}</p>
+<p><b>Pure Nash:</b> {{pure_eq}}</p>
+<p><b>Mixed Strategy:</b> {{mixed_eq}}</p>
+<p><b>Pareto Optimal:</b> {{pareto}}</p>
+
+</div>
+
+<!-- 📊 PAYOFF MATRIX -->
+<div class="card p-3 shadow mb-4">
+<h4>📊 Payoff Matrix (A , B)</h4>
+
+<div class="table-responsive">
+<table class="table table-bordered text-center">
+
+<thead class="table-dark">
+<tr>
+<th>A \ B</th>
+{% for p in matrix_prices %}
+<th>{{p}}</th>
+{% endfor %}
+</tr>
+</thead>
+
+<tbody>
+{% for i in range(matrix_prices|length) %}
+<tr>
+<th class="table-dark">{{matrix_prices[i]}}</th>
+
+{% for j in range(matrix_prices|length) %}
+<td>
+({{payoff_matrix[i][j][0]}}, {{payoff_matrix[i][j][1]}})
+</td>
+{% endfor %}
+
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+</div>
+
+</div>
+
+<!-- 🌳 GAME TREE -->
+<div class="card p-3 shadow mb-4">
+<h4>🌳 Sequential Game Tree</h4>
+
+<p><b>Seller A Options:</b> {{game_tree["Seller A Options"]}}</p>
+<p><b>Seller B Best Response:</b> {{game_tree["Seller B Best Response"]}}</p>
+
+<p class="text-muted">
+Seller A moves first → Seller B reacts optimally (Backward Induction).
+</p>
+
+</div>
+
+<!-- 🤖 AI -->
+<div class="card p-3 shadow mb-4">
+<h4>🤖 AI Insights</h4>
+<p>{{ai.insights}}</p>
+</div>
+
+<!-- 📄 PDF -->
+<div class="text-center mt-4">
+<a href="/download_report" class="btn btn-success px-4">
+📄 Download Report
+</a>
+</div>
+
+<!-- 🔁 NAV -->
+<div class="text-center mt-3">
+<a href="/simulate" class="btn btn-primary">🔄 Try Again</a>
+<a href="/" class="btn btn-secondary">🏠 Home</a>
+</div>
+
+</div>
+
+{% endblock %}

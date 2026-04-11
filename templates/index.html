@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+
+<!-- 🔥 HERO -->
+<div class="row align-items-center mb-5">
+    <div class="col-md-6">
+        <h1 class="fw-bold display-5">🚀 Dynamic Pricing AI System</h1>
+        <p class="lead text-muted">
+            An intelligent system combining <b>Game Theory</b>, <b>Data Analytics</b>, and <b>AI</b>
+            to optimize pricing strategies in competitive markets.
+        </p>
+
+        <ul>
+            <li>✔ Real-time pricing decisions</li>
+            <li>✔ Competitive strategy modeling</li>
+            <li>✔ AI-driven business insights</li>
+        </ul>
+
+        <p class="text-muted">
+            This system simulates real-world pricing competition and provides strategic recommendations.
+        </p>
+    </div>
+
+    <div class="col-md-6 text-center">
+        <img src="{{ url_for('static', filename='images/OIP1.png') }}"
+             class="img-fluid rounded shadow"
+             alt="Dynamic Pricing">
+    </div>
+</div>
+
+<!-- 🧠 DYNAMIC PRICING -->
+<div class="row align-items-center mb-5">
+    <div class="col-md-6">
+        <h3>🧠 What is Dynamic Pricing?</h3>
+        <p>
+            Dynamic pricing is a strategy where businesses adjust prices in real-time based on demand, competition, and market conditions.
+        </p>
+
+        <ul>
+            <li>📈 Demand fluctuations</li>
+            <li>⚔️ Competitor pricing</li>
+            <li>🌍 Market trends</li>
+        </ul>
+
+        <p>
+            This helps businesses maximize profit while staying competitive in fast-changing markets.
+        </p>
+    </div>
+
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='images/dynamic2.png') }}"
+             class="img-fluid rounded shadow">
+    </div>
+</div>
+
+<!-- ⚔️ GAME THEORY -->
+<div class="row align-items-center mb-5">
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='images/game_theory.png') }}"
+             class="img-fluid rounded shadow">
+    </div>
+
+    <div class="col-md-6">
+        <h3>⚔️ Game Theory in Pricing</h3>
+
+        <p>
+            Game theory is used to model strategic interactions between competitors in pricing decisions.
+        </p>
+
+        <ul>
+            <li>⚖️ Nash Equilibrium</li>
+            <li>🎯 Minimax Strategy</li>
+            <li>🔁 Sequential Games</li>
+            <li>🤝 Pareto Optimality</li>
+        </ul>
+
+        <p>
+            The system identifies optimal pricing strategies where no competitor can improve profit unilaterally.
+        </p>
+    </div>
+</div>
+
+<!-- 🤖 AI -->
+<div class="row align-items-center mb-5">
+    <div class="col-md-6">
+        <h3>🤖 AI-Powered Decision Support</h3>
+
+        <p>
+            AI enhances the system by analyzing results and generating business insights using the Groq API.
+        </p>
+
+        <ul>
+            <li>📊 Risk Analysis</li>
+            <li>📢 Advertising Decisions</li>
+            <li>💡 Strategy Recommendations</li>
+            <li>🧠 Business Insights</li>
+        </ul>
+
+        <p>
+            It bridges analytical models with real-world decision-making.
+        </p>
+    </div>
+
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='images/ai_pricing.png') }}"
+             class="img-fluid rounded shadow">
+    </div>
+</div>
+
+<!-- 📊 FEATURES -->
+<div class="text-center mb-4">
+    <h3>📊 System Capabilities</h3>
+</div>
+
+<div class="row text-center mb-5">
+
+<div class="col-md-3">
+<div class="card shadow p-3 h-100">
+<h5>📈 Demand Analysis</h5>
+<p>Analyzes dataset to understand demand trends</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow p-3 h-100">
+<h5>⚖️ Strategy Optimization</h5>
+<p>Computes optimal pricing using game theory</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow p-3 h-100">
+<h5>🤖 AI Insights</h5>
+<p>Provides business recommendations</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card shadow p-3 h-100">
+<h5>📊 Visualization</h5>
+<p>Graphs, heatmaps, payoff matrix, game tree</p>
+</div>
+</div>
+
+</div>
+
+<!-- 🎯 KEY FEATURES -->
+<div class="mb-5">
+    <h3>🎯 Key Features</h3>
+
+    <ul>
+        <li>✔ Dataset-driven pricing analysis</li>
+        <li>✔ Multiple game theory strategies implementation</li>
+        <li>✔ Payoff matrix & game tree visualization</li>
+        <li>✔ AI-powered insights using Groq API</li>
+        <li>✔ Profit maximization & risk evaluation</li>
+        <li>✔ Competitive pricing simulation</li>
+    </ul>
+</div>
+
+<!-- 🌍 APPLICATIONS -->
+<div class="row align-items-center mb-5">
+    <div class="col-md-6">
+        <h3>🌍 Real-World Applications</h3>
+
+        <ul>
+            <li>🛒 E-commerce platforms (Amazon)</li>
+            <li>🚗 Ride-sharing (Uber surge pricing)</li>
+            <li>✈️ Airlines ticket pricing</li>
+            <li>🏨 Hotel booking systems</li>
+        </ul>
+
+        <p>
+            These industries rely on dynamic pricing to increase revenue and maintain market competitiveness.
+        </p>
+    </div>
+
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='images/applications.png') }}"
+             class="img-fluid rounded shadow">
+    </div>
+</div>
+
+<!-- 🎓 OBJECTIVE -->
+<div class="text-center mb-5">
+    <h3>🎓 Project Objective</h3>
+
+    <p class="text-muted">
+        This project demonstrates how <b>Game Theory + AI + Data Analytics</b> 
+        can be integrated to solve real-world pricing problems.
+    </p>
+
+    <p class="text-muted">
+        It provides a complete decision-support system combining mathematical modeling and AI-based insights.
+    </p>
+</div>
+
+</div>
+
+{% endblock %}

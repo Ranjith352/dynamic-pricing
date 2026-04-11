@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="mb-3 text-center">📊 Analytics Dashboard</h2>
+<p class="text-muted text-center">
+Comprehensive insights into pricing, demand, competition, and revenue trends
+</p>
+
+<!-- 🔥 PRICE FILTER -->
+<div class="card p-3 shadow mb-4">
+<h4>🎯 Filter by Price Range</h4>
+
+<form method="GET" action="/analytics">
+    <div class="row">
+        <div class="col-md-5">
+            <input type="number" step="0.1" name="min_price"
+                   class="form-control"
+                   placeholder="Min Price"
+                   value="{{min_price}}">
+        </div>
+
+        <div class="col-md-5">
+            <input type="number" step="0.1" name="max_price"
+                   class="form-control"
+                   placeholder="Max Price"
+                   value="{{max_price}}">
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-success w-100">Apply</button>
+        </div>
+    </div>
+</form>
+
+</div>
+
+<!-- 📌 DATASET SUMMARY -->
+<div class="card p-3 shadow mb-4">
+    <h4>📌 Dataset Summary</h4>
+
+    <div class="row text-center">
+        <div class="col-md-4">
+            <h5>{{total_products}}</h5>
+            <p>Total Products</p>
+        </div>
+        <div class="col-md-4">
+            <h5>{{avg_price}}</h5>
+            <p>Average Price</p>
+        </div>
+        <div class="col-md-4">
+            <h5>{{avg_demand}}</h5>
+            <p>Average Demand</p>
+        </div>
+    </div>
+</div>
+
+<!-- ⚔️ COMPETITOR ANALYSIS -->
+<div class="card p-3 shadow mb-4">
+    <h4>⚔️ Competitor Analysis (Price vs Demand)</h4>
+    {{graph1 | safe}}
+</div>
+
+<!-- 💰 PRICE DISTRIBUTION -->
+<div class="card p-3 shadow mb-4">
+    <h4>💰 Price Distribution</h4>
+    {{graph2 | safe}}
+</div>
+
+<!-- 📦 DEMAND DISTRIBUTION -->
+<div class="card p-3 shadow mb-4">
+    <h4>📦 Demand Distribution</h4>
+    {{graph3 | safe}}
+</div>
+
+<!-- 📈 REVENUE ANALYSIS -->
+<div class="card p-3 shadow mb-4">
+    <h4>📈 Revenue vs Price</h4>
+    {{graph4 | safe}}
+</div>
+
+<!-- 🏆 TOP 10 PRODUCTS -->
+<div class="card p-3 shadow mb-4">
+    <h4>🏆 Top 10 Products by Revenue</h4>
+    {{graph5 | safe}}
+</div>
+
+<!-- 🤖 AI INSIGHTS -->
+<div class="card p-3 shadow mb-4">
+    <h4>🤖 AI Market Insights</h4>
+
+    {% if ai_summary and "unavailable" not in ai_summary.lower() %}
+        <p>{{ai_summary}}</p>
+    {% else %}
+        <p class="text-muted">
+            AI insights unavailable. Showing analytical insights instead.
+        </p>
+    {% endif %}
+</div>
+
+<!-- 💡 KEY OBSERVATIONS -->
+<div class="card p-3 shadow mb-4">
+    <h4>💡 Key Observations</h4>
+
+    <ul>
+        <li>Moderate pricing leads to balanced demand and revenue</li>
+        <li>Very low pricing may increase demand but reduce profit</li>
+        <li>High-demand products allow premium pricing strategies</li>
+        <li>Revenue depends on both price and quantity sold</li>
+        <li>Competitive pricing strongly affects market position</li>
+    </ul>
+</div>
+
+<!-- 🔁 NAVIGATION -->
+<div class="text-center mb-4">
+    <a href="/simulate" class="btn btn-primary px-4">🔄 Analyze Product</a>
+    <a href="/" class="btn btn-secondary px-4">🏠 Home</a>
+</div>
+
+</div>
+
+{% endblock %}
