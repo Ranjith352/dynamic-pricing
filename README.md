@@ -1,5 +1,7 @@
 In today’s competitive e-commerce environment, pricing plays a crucial role in determining a company’s success. Businesses continuously adjust their prices based on customer demand, competitor strategies, and market conditions. This process, known as dynamic pricing, requires intelligent decision-making to maximize profit while remaining competitive.
+
 This project focuses on modeling dynamic pricing using concepts from game theory. Game theory provides a mathematical framework to analyze strategic interactions between competing sellers. By integrating multiple strategies such as Nash Equilibrium, Minimax Strategy, and Pareto Optimality, this system simulates real-world pricing competition among sellers.
+
 Unlike traditional models, this project uses real-world transactional data to estimate demand and profit, making the system more practical and realistic. The application is developed using Flask and provides an interactive interface for users to analyze pricing strategies, simulate competition, and make informed decisions.
 Objectives
 The main objectives of this project are:
