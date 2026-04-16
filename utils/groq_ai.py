@@ -1,7 +1,7 @@
 from groq import Groq
 
 # ✅ DIRECT API KEY (for now)
-client = Groq(api_key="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")
+api_key = os.getenv("GROQ_API_KEY")
 
 
 def get_ai_insights(product, price_a, price_b, demand, profit_a, profit_b):
